@@ -1322,7 +1322,6 @@ let m_myo_gastrocnemius_right = capability.invoke("hypermedia.manifold.loft", {
 let assembly = capability.invoke("hypermedia.manifold.sweep_assembly_profile", {
     title: "Macropus giganteus Shaw, 1790 — Eastern Grey Kangaroo 3-Layer Zoological CAD",
     parts: [
-        { key: "ground_contact_pad", mesh: m_ground_pad, semantic_id: "ENVO:01000220#ground_contact_pad", color: [0.380, 0.360, 0.310, 1.0], roughness: 0.92, metallic: 0.0, shading: "flat" },
         { key: "axial_dorsal_silver_grey", mesh: m_axial_body, semantic_id: "UBERON:0002199#axial_dorsal_silver_grey", color: [0.500, 0.490, 0.470, 1.0], roughness: 0.86, metallic: 0.01, shading: "smooth" },
         { key: "flank_pale_silver_buff", mesh: m_flank_trans, semantic_id: "UBERON:0002199#flank_pale_silver_buff", color: [0.580, 0.570, 0.540, 1.0], roughness: 0.84, metallic: 0.01, shading: "smooth" },
         { key: "ventral_cream_white_bib", mesh: m_ventral_cream, semantic_id: "UBERON:0002199#ventral_cream_white_bib", color: [0.850, 0.840, 0.800, 1.0], roughness: 0.82, metallic: 0.01, shading: "smooth" },
@@ -1428,131 +1427,6 @@ let assembly = capability.invoke("hypermedia.manifold.sweep_assembly_profile", {
     ]
 });
 
-// 24-Joint PGA Biomechanical Rig + Two-Bone IK Grounded Contact + NLA Posture Evaluation
-let hind_ik_left = capability.invoke("hypermedia.kinetics.solve_two_bone_ik", {
-    root: [-0.112, 0.668, -0.088],
-    target: [-0.168, 0.042, -0.145],
-    pole: [-0.168, 0.520, 0.320],
-    upper_length: 0.305,
-    lower_length: 0.448
-});
-let hind_ik_right = capability.invoke("hypermedia.kinetics.solve_two_bone_ik", {
-    root: [0.112, 0.668, -0.088],
-    target: [0.168, 0.042, -0.145],
-    pole: [0.168, 0.520, 0.320],
-    upper_length: 0.305,
-    lower_length: 0.448
-});
-let fore_ik_right = capability.invoke("hypermedia.kinetics.solve_two_bone_ik", {
-    root: [0.088, 1.158, 0.068],
-    target: [0.104, 0.890, 0.220],
-    pole: [0.150, 0.980, -0.050],
-    upper_length: 0.168,
-    lower_length: 0.175
-});
-let nla_alert_hop = capability.invoke("hypermedia.kinetics.evaluate_nla_channelbag", {
-    strips: [
-        {
-            name: "upright_alert_to_graze",
-            start_time: 0.0,
-            end_time: 1.0,
-            weight: 1.0,
-            blend_mode: "replace",
-            start_val: [0.0, 0.14, 0.0],
-            end_val: [0.0, -0.42, 0.0],
-            transition: "cubic"
-        },
-        {
-            name: "pinna_ear_swivel",
-            start_time: 0.10,
-            end_time: 0.90,
-            weight: 0.70,
-            blend_mode: "add",
-            start_val: [0.0, 0.0, 0.0],
-            end_val: [0.22, 0.10, -0.14],
-            transition: "sine"
-        }
-    ],
-    eval_time: 0.22
-});
-let fauna_rig = capability.invoke("hypermedia.kinetics.rig_biomechanical_archetype", {
-    archetype: "macropod_saltatorial",
-    macro_state: "alert_scan",
-    speed_m_s: 0.45,
-    turn_rate_rad_s: 0.02,
-    dt_sec: 0.033,
-    emit_emf_qac: false
-});
-
-// Woolly Silver-Grey Fur PBR Maps + Chiang Elliptical Hair BSDF + Topology/BVH 10D Compilation
-let fur_maps = capability.invoke("hypermedia.surface.synthesize_maps", {
-    side: 256,
-    seed: 5219,
-    tint: [0.50, 0.49, 0.47],
-    contrast: 0.26,
-    relief: 0.0035,
-    bands: [32, 3],
-    band_strength: 0.30,
-    roughness: 0.86,
-    metallic: 0.0
-});
-let fur_pbr_set = capability.invoke("hypermedia.surface.pack_pbr_set", {
-    colour: fur_maps.colour,
-    normal: fur_maps.normal,
-    orm: fur_maps.orm
-});
-let hair_bsdf = capability.invoke("hypermedia.surface.compile_bsdf_graph", {
-    closure: "chiang_hair",
-    base_color: [0.48, 0.47, 0.45],
-    roughness: 0.86,
-    metallic: 0.0,
-    ior: 1.55,
-    coat_weight: 0.0,
-    thin_film_nm: 0.0,
-    preview_size: 128
-});
-let hair_bsdf_png = capability.invoke("hypermedia.radiance.encode_rgba_png", {
-    image: hair_bsdf.preview_rgba
-});
-let pbr_10d = capability.invoke("hypermedia.manifold.compile_10d_pbr", {
-    mesh: m_axial_body,
-    albedo: fur_maps.colour,
-    topology: true,
-    spatial_index: true,
-    camera_position: [2.2, 1.05, 2.2],
-    camera_target: [0.0, 0.85, -0.15],
-    camera_up: [0.0, 1.0, 0.0],
-    camera_fov: 38.0,
-    camera_near: 0.1
-});
-
-// Endothermic Core (36.2 C, BMR 49.7 W) & Saltatorial Muscle Bioelectric .emf Volume + Spectral Slice
-let kangaroo_emf = capability.invoke("hypermedia.electromagnetics.compile_emf", {
-    origin: [-0.40, -0.05, -1.25],
-    voxel_size: 0.08,
-    grid_dims: [2, 3, 4],
-    epoch_s: 1700000000.0,
-    sources: [
-        { position: [0.00, 0.96, 0.02],  e_amplitude: [360.0, 50.0, 90.0],  wavelength_nm: 660.0, phase: 0.00, stokes: [0.26, 0.0, 0.0] },
-        { position: [0.00, 1.50, 0.25],  e_amplitude: [230.0, 38.0, 55.0],  wavelength_nm: 620.0, phase: 0.15, stokes: [0.18, 0.0, 0.0] },
-        { position: [-0.14, 0.56, -0.02], e_amplitude: [340.0, 72.0, 125.0], wavelength_nm: 585.0, phase: 0.30, stokes: [0.22, 0.05, 0.0] },
-        { position: [0.14, 0.56, -0.02],  e_amplitude: [340.0, 72.0, 125.0], wavelength_nm: 585.0, phase: 0.30, stokes: [0.22, 0.05, 0.0] },
-        { position: [0.00, 0.18, -0.62],  e_amplitude: [160.0, 24.0, 48.0],  wavelength_nm: 510.0, phase: 0.45, stokes: [0.12, 0.0, 0.0] }
-    ]
-});
-let spectral_slice = capability.invoke("hypermedia.electromagnetics.render_spectral_slice", {
-    emf: kangaroo_emf,
-    axis: "x",
-    slice_index: 5,
-    width: 256,
-    height: 256,
-    exposure: 0.0020
-});
-let spectral_png = capability.invoke("hypermedia.radiance.encode_rgba_png", {
-    image: spectral_slice
-});
-
-// Eastern Grey Kangaroo Guttural Clucking Cough (~165 Hz) + Heavy Double Hind-Foot Ground Thump (~65 Hz) -> .qac
 let raw_cough = capability.invoke("hypermedia.acoustics.synthesize_tone", {
     frequency: 165.0,
     sample_rate: 48000,
@@ -1594,17 +1468,186 @@ let kangaroo_qac = capability.invoke("hypermedia.acoustics.encode_aac", {
     cue_profile: "acoustic_pcm_stft_hoa_modal_v1"
 });
 
-let mut asset = {files: [
-    {key: "macropus-giganteus.10d", resource: assembly.container_10d},
-    {key: "macropus-giganteus-pbr.10d", resource: pbr_10d},
-    {key: "macropus-giganteus-field.emf", resource: kangaroo_emf},
-    {key: "macropus-giganteus-call.qac", resource: kangaroo_qac},
-    {key: "turnaround.png", resource: assembly.turntable_png},
-    {key: "blueprint.svg", resource: assembly.blueprint_svg},
-    {key: "spectral-slice.png", resource: spectral_png},
-    {key: "fur-colour.png", resource: fur_pbr_set.colour},
-    {key: "fur-normal.png", resource: fur_pbr_set.normal},
-    {key: "fur-orm.png", resource: fur_pbr_set.orm},
-    {key: "hair-bsdf.png", resource: hair_bsdf_png},
-    {key: "rig-packet.json", resource: fauna_rig.small_llm_packet_resource}
-]};
+let frame_mesh = capability.invoke("hypermedia.manifold.simplify", {
+    mesh: assembly.mesh, mode: "decimate", target_triangles: 4800, max_error: 0.0084
+});
+let unwrapped = capability.invoke("hypermedia.surface.unwrap_slim", {
+    mesh: frame_mesh, iterations: 4
+});
+let mikkt = capability.invoke("hypermedia.surface.compute_mikktspace", {
+    mesh: frame_mesh, uvs: unwrapped.uvs
+});
+let surface_maps = capability.invoke("hypermedia.surface.synthesize_maps", {
+    side: 512, seed: 19346, tint: [0.500, 0.490, 0.470], contrast: 0.28, relief: 0.004,
+    bands: [28, 4], band_strength: 0.34, roughness: 0.84, metallic: 0.0
+});
+let surface_pbr_set = capability.invoke("hypermedia.surface.pack_pbr_set", {
+    colour: surface_maps.colour, normal: surface_maps.normal, orm: surface_maps.orm
+});
+let bsdf = capability.invoke("hypermedia.surface.compile_bsdf_graph", {
+    closure: "principled_v2", base_color: [0.500, 0.490, 0.470],
+    roughness: 0.84, metallic: 0.0, ior: 1.5, coat_weight: 0.0, thin_film_nm: 0.0
+});
+
+let pbr_base = capability.invoke("hypermedia.manifold.compile_10d_pbr", {
+    mesh: frame_mesh,
+    source_10d: unwrapped.container_10d,
+    tangents: mikkt.tangents,
+    bsdf_graph: bsdf.bsdf_json,
+    colour_map: surface_pbr_set.colour,
+    normal_map: surface_pbr_set.normal,
+    orm_map: surface_pbr_set.orm,
+    albedo: surface_maps.colour,
+    entity_iri: "https://ecopunk.org/entity/taxa/macropus-giganteus",
+    topology: true,
+    spatial_index: true
+});
+
+// Zoological Axial + Appendicular SKL2 Biomechanical Rig
+let skl2 = capability.invoke("hypermedia.kinetics.compile_skl2_rig", {
+    source: pbr_base,
+    joints: [
+        { iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#joint_pelvis_root", swing_twist_rad: [0.45, 0.45, -0.35, 0.35], solver_regime: 0, bone_length_m: 0.405, segment_mass_kg: 20.52, epistemic_tier: 1, confidence_q8: 245 },
+        { iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#joint_thoracic_spine", parent: 0, swing_twist_rad: [0.35, 0.35, -0.25, 0.25], solver_regime: 0, bone_length_m: 0.4816, segment_mass_kg: 15.12, epistemic_tier: 1, confidence_q8: 242 },
+        { iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#joint_cervical_neck", parent: 1, swing_twist_rad: [0.65, 0.65, -0.50, 0.50], solver_regime: 0, bone_length_m: 0.3096, segment_mass_kg: 5.4, epistemic_tier: 1, confidence_q8: 240 },
+        { iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#joint_cranium_jaw", parent: 2, swing_twist_rad: [0.55, 0.55, -0.45, 0.45], solver_regime: 0, bone_length_m: 0.2408, segment_mass_kg: 4.32, epistemic_tier: 1, confidence_q8: 240 },
+        { iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#joint_appendage_left", parent: 0, swing_twist_rad: [0.85, 0.65, -0.35, 0.35], solver_regime: 0, bone_length_m: 0.729, segment_mass_kg: 3.24, epistemic_tier: 1, confidence_q8: 238 },
+        { iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#joint_appendage_right", parent: 0, swing_twist_rad: [0.85, 0.65, -0.35, 0.35], solver_regime: 0, bone_length_m: 0.729, segment_mass_kg: 3.24, epistemic_tier: 1, confidence_q8: 238 },
+        { iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#joint_caudal_tail", parent: 0, swing_twist_rad: [0.55, 0.55, -0.35, 0.35], solver_regime: 1, bone_length_m: 0.4128, segment_mass_kg: 2.16, epistemic_tier: 1, confidence_q8: 235 }
+    ]
+});
+
+let rig_binds = [
+    { iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#joint_pelvis_root", world_position_m: [0.0, 0.729, -0.2064], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] },
+    { iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#joint_thoracic_spine", world_position_m: [0.0, 0.8424, 0.172], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] },
+    { iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#joint_cervical_neck", world_position_m: [0.0, 1.1016, 0.4128], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] },
+    { iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#joint_cranium_jaw", world_position_m: [0.0, 1.296, 0.5848], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] },
+    { iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#joint_appendage_left", world_position_m: [-0.168, 0.243, 0.0], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] },
+    { iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#joint_appendage_right", world_position_m: [0.168, 0.243, 0.0], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] },
+    { iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#joint_caudal_tail", world_position_m: [0.0, 0.567, -0.602], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] }
+];
+
+let base_skin = capability.invoke("hypermedia.kinetics.bind_skin_and_morphs", {
+    source: skl2.container_10d, rig: skl2.rig, binds: rig_binds, method: "envelope",
+    falloff_m: 0.516, actor_group_iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#joint_pelvis_root", context_iri: "https://ecopunk.org/entity/taxa/macropus-giganteus"
+});
+
+let skinned = capability.invoke("hypermedia.kinetics.bind_skin_and_morphs", {
+    source: skl2.container_10d, rig: skl2.rig, binds: rig_binds, method: "envelope",
+    falloff_m: 0.516, actor_group_iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#joint_pelvis_root", context_iri: "https://ecopunk.org/entity/taxa/macropus-giganteus",
+    morph_targets: [
+        {
+            iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#morph_respiratory_ribcage_expansion",
+            deltas: [
+                { vertex: 0, position_m: [0.0168, 0.0324, 0.0] },
+                { vertex: 1, position_m: [-0.0168, 0.0324, 0.0] }
+            ]
+        },
+        {
+            iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#morph_forage_graze_posture",
+            deltas: [
+                { vertex: 2, position_m: [0.0, -0.1296, 0.0688] },
+                { vertex: 3, position_m: [0.0, -0.0972, 0.0] }
+            ]
+        },
+        {
+            iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#morph_vocal_gular_call",
+            deltas: [
+                { vertex: 4, position_m: [0.0, 0.0486, 0.0344] }
+            ]
+        }
+    ]
+});
+
+let pheno_female = capability.invoke("hypermedia.kinetics.step_cartoon_kinetics", {
+    source: base_skin.mesh, steps: 2, step_s: 0.01, mass_kg: 47.52, rest_height_m: 1.62, pivot_m: [0.0, 0.0, 0.0],
+    initial_spring_displacement_m: -0.0324, initial_spring_velocity_m_s: 0.0
+});
+let pheno_male = capability.invoke("hypermedia.kinetics.step_cartoon_kinetics", {
+    source: base_skin.mesh, steps: 2, step_s: 0.01, mass_kg: 60.48, rest_height_m: 1.62, pivot_m: [0.0, 0.0, 0.0],
+    initial_spring_displacement_m: 0.0405, initial_spring_velocity_m_s: 0.0
+});
+
+let eont_10d = capability.invoke("qualia.manifold.compile_ssm1_and_eont_affordances", {
+    source: skl2.container_10d,
+    taxon_iri: "https://ecopunk.org/entity/taxa/macropus-giganteus",
+    envelope: { length_m: [0.0001, 5.16], width_m: [0.0001, 1.68], height_m: [0.0001, 4.86], mass_kg: [1e-06, 162.0] },
+    frame_mass_kg: 54.0,
+    phenotypes: [
+        { mesh: base_skin.mesh, mass_kg: 54.0 },
+        { mesh: pheno_female.mesh, mass_kg: 47.52 },
+        { mesh: pheno_male.mesh, mass_kg: 60.48 }
+    ],
+    mode_count: 2,
+    affordances: [
+        { action_iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#act_locomote_and_forage", anchor_joint_iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#joint_pelvis_root", capability_iri: "https://ecopunk.org/ontology/biosphere#TerrestrialOrArborealLocomotion", topic_iri: "https://ecopunk.org/topic/fauna_locomotion", category: "physical" },
+        { action_iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#act_graze_or_perch", anchor_joint_iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#joint_cranium_jaw", capability_iri: "https://ecopunk.org/ontology/biosphere#TrophicGrazeOrPerch", topic_iri: "https://ecopunk.org/topic/herbivore_bite_impulse", category: "biological" },
+        { action_iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#act_acoustic_vocalization", anchor_joint_iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#joint_cervical_neck", capability_iri: "https://ecopunk.org/ontology/biosphere#BioacousticCall", topic_iri: "https://ecopunk.org/topic/fauna_vocalization", category: "sensing" }
+    ],
+    developmental_keyframes: [
+        { age_days: 1.0, stage: 0, crown_scale: 0.14, trunk_scale: 0.14, lai_multiplier: 0.10 },
+        { age_days: 60.0, stage: 1, crown_scale: 0.48, trunk_scale: 0.50, lai_multiplier: 0.55 },
+        { age_days: 730.0, stage: 2, crown_scale: 1.00, trunk_scale: 1.00, lai_multiplier: 1.00 },
+        { age_days: 3285.0, stage: 3, crown_scale: 0.96, trunk_scale: 0.98, lai_multiplier: 0.85 },
+        { age_days: 4000.0, stage: 4, crown_scale: 0.92, trunk_scale: 0.92, lai_multiplier: 0.05 }
+    ]
+});
+
+let gtop_res = capability.invoke("qualia.topology.harbour_gtop_geometry_graphs", {
+    source: base_skin.mesh,
+    geometry_iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#gtop",
+    metric_regime: "Euclidean",
+    graphs: [
+        {
+            graph_iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#foot_perch_and_foraging_sockets",
+            role: "SemanticOverlay",
+            morphology: "DirectedMultigraph",
+            anchors: [
+                { domain: "Vertex", cell_index: 0 },
+                { domain: "Vertex", cell_index: 1 },
+                { domain: "Vertex", cell_index: 2 }
+            ],
+            edges: []
+        }
+    ]
+});
+
+let lod1_mesh = capability.invoke("hypermedia.manifold.simplify", { mesh: frame_mesh, mode: "decimate", target_triangles: 1400, max_error: 0.0168 });
+let lod2_mesh = capability.invoke("hypermedia.manifold.simplify", { mesh: frame_mesh, mode: "decimate", target_triangles: 450, max_error: 0.0448 });
+let lod1_10d = capability.invoke("hypermedia.manifold.compile_10d_pbr", { mesh: lod1_mesh, albedo: surface_maps.colour, entity_iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#lod1", topology: true, spatial_index: true });
+let lod2_10d = capability.invoke("hypermedia.manifold.compile_10d_pbr", { mesh: lod2_mesh, albedo: surface_maps.colour, entity_iri: "https://ecopunk.org/entity/taxa/macropus-giganteus#lod2", topology: true, spatial_index: true });
+
+let substrate_m64 = capability.invoke("hypermedia.geodesy.compile_m64", {
+    origin_lat_lon: [-35.32, 148.96], base_elevation_m: 550.0, grid_side: 16, record_mode: "strata",
+    strokes: [{ op: "smooth", x: 8.0, y: 8.0, radius: 6.5, strength: 0.25, falloff: "gaussian" }]
+});
+
+let field_emf = capability.invoke("hypermedia.electromagnetics.compile_emf", {
+    origin: [-0.336, -0.02, -1.032], voxel_size: 0.602, grid_dims: [3, 3, 3], epoch_s: 1732060800.0,
+    sources: [
+        { position: [0.0, 0.81, 0.0], e_amplitude: [28.0, 12.0, 18.0], wavelength_nm: 9800.0, phase: 0.0, stokes: [0.16, 0.0, 0.0] },
+        { position: [0.0, 1.215, 0.43], e_amplitude: [18.0, 8.0, 12.0], wavelength_nm: 9600.0, phase: 0.2, stokes: [0.12, 0.0, 0.0] }
+    ],
+    constitutive: { epsilon_r: 42.0, mu_r: 1.0, conductivity_s_per_m: 0.52, model: "metabolic_bioelectric_thermal_plume", label: "Macropus giganteus Shaw, 1790 metabolic & bioelectric EMF" }
+});
+let spectral_slice = capability.invoke("hypermedia.electromagnetics.render_spectral_slice", { emf: field_emf, axis: "x", slice_index: 1, width: 256, height: 256, exposure: 0.25 });
+let spectral_slice_png = capability.invoke("hypermedia.radiance.encode_rgba_png", { image: spectral_slice });
+
+let mut asset = { files: [
+    { key: "macropus-giganteus.10d", resource: eont_10d.container_10d },
+    { key: "macropus-giganteus-pbr.10d", resource: eont_10d.container_10d },
+    { key: "macropus-giganteus-skinned.10d", resource: skinned.container_10d },
+    { key: "lods/lod0.10d", resource: skinned.container_10d },
+    { key: "lods/lod1.10d", resource: lod1_10d },
+    { key: "lods/lod2.10d", resource: lod2_10d },
+    { key: "macropus-giganteus-gtop.q42", resource: gtop_res.gtop },
+    { key: "macropus-giganteus-substrate.m64", resource: substrate_m64 },
+    { key: "macropus-giganteus-field.emf", resource: field_emf },
+    { key: "macropus-giganteus-call.qac", resource: kangaroo_qac },
+    { key: "turnaround.png", resource: assembly.turntable_png },
+    { key: "blueprint.svg", resource: assembly.blueprint_svg },
+    { key: "spectral-slice.png", resource: spectral_slice_png },
+    { key: "pelage-albedo.png", resource: surface_pbr_set.colour },
+    { key: "pelage-normal.png", resource: surface_pbr_set.normal },
+    { key: "pelage-orm.png", resource: surface_pbr_set.orm }
+] };

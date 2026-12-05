@@ -1,0 +1,38 @@
+@prefix ecopunk: <https://ecopunk.org/ontology/biosphere#> .
+@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ecopunk.org/entity/taxa/macropus-giganteus>
+    a ecopunk:TaxonEmbodiment , dwc:Taxon ;
+    dwc:scientificName "Macropus giganteus Shaw, 1790" ;
+    dwc:vernacularName "Eastern Grey Kangaroo" ;
+    dwc:family "Macropodidae" ;
+    dwc:order "Diprotodontia" ;
+    dwc:taxonConceptID <https://biodiversity.org.au/afd/taxa/f2f43ef9-89fd-4f89-8b06-0842e86cfe06> ;
+    ecopunk:gbifUsageKey "5219981"^^xsd:integer ;
+    ecopunk:alaOccurrenceCount "253151"^^xsd:integer ;
+    ecopunk:domesticationStatus "wild_indigenous" ;
+    ecopunk:adultHeightM "1.62"^^xsd:double ;
+    ecopunk:adultLengthM "1.72"^^xsd:double ;
+    ecopunk:adultMassKg "54.0"^^xsd:double ;
+    ecopunk:coreBodyTempC "36.2"^^xsd:double ;
+    ecopunk:basalMetabolicRateW "49.7"^^xsd:double ;
+    prov:wasDerivedFrom <https://biodiversity.org.au/afd/taxa/f2f43ef9-89fd-4f89-8b06-0842e86cfe06> .
+
+<https://ecopunk.org/entity/taxa/macropus-giganteus> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/themeda-triandra> .
+<https://ecopunk.org/entity/taxa/macropus-giganteus> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/microlaena-stipoides> .
+<https://ecopunk.org/entity/taxa/macropus-giganteus> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/rytidosperma-caespitosum> .
+<https://ecopunk.org/entity/taxa/macropus-giganteus> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/poa-labillardierei> .
+<https://ecopunk.org/entity/taxa/macropus-giganteus> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/austrostipa-scabra> .
+
+
+{
+    ?animal ecopunk:taxon <https://ecopunk.org/entity/taxa/macropus-giganteus> ;
+            ecopunk:grazesTarget ?plant .
+    ?plant ecopunk:taxon ?plantTaxon .
+    <https://ecopunk.org/entity/taxa/macropus-giganteus> ecopunk:canGrazeTaxon ?plantTaxon .
+} => {
+    ?animal ecopunk:activatesMorph <https://ecopunk.org/entity/taxa/macropus-giganteus#morph_forage_graze_posture> .
+    ?plant ecopunk:receivesDefoliationImpulse "0.18"^^xsd:double .
+} .
