@@ -1,0 +1,17 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix q42: <https://ns.civics.au/schema/q42#> .
+@prefix eco: <https://ns.civics.au/ontology/biosphere#> .
+@prefix taxon: <https://ns.civics.au/entity/taxa/> .
+
+taxon:macropus-giganteus
+    a q42:CustodianshipRecord, eco:TaxonEmbodiment ;
+    dct:title "Macropus giganteus Shaw"@en ;
+    dct:creator "Timothy Charles Holborn" ;
+    dct:license <https://creativecommons.org/licenses/by-nc-nd/4.0/> ;
+    q42:licensePolicy "PC-PAYDOWN-1.0" ;
+    q42:humanRightsBasis "UDHR Article 27(2); ICESCR Article 15(1)(c); human dignity, human agency, and moral and material interests of the natural-person author." ;
+    q42:custodyClass "PermissiveCommonsStewardship" ;
+    q42:domainGuild "macropod" ;
+    q42:humanReviewStatus "PENDING_HUMAN_REVIEW" ;
+    q42:artApproval "PENDING_HUMAN_REVIEW" ;
+    q42:repositorySlug "macropus-giganteus" .

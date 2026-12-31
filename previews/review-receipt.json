@@ -58,7 +58,7 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 657856,
-    "path": "\\\\?\\C:\\github\\synth\\production\\intenteco-mgig-11b-r6-mcp\\macropus-giganteus.10d",
+    "path": "\\/?/<workspace>/synth/production/intenteco-mgig-11b-r6-mcp/macropus-giganteus.10d",
     "sha256": "d90d0da775548e19106c7d04aa16f93ba268779f4439bd47d31c8dde9b72d634"
   },
   "textures": {

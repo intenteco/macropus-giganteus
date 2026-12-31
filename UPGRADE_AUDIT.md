@@ -1,6 +1,6 @@
 # Asset Upgrade & Publication Audit — `macropus-giganteus`
 
-- **Local Path:** `C:\github\eco-intent\macropus-giganteus`
+- **Local Path:** `<workspace>/eco-intent\macropus-giganteus`
 - **Target GitHub Repository:** `https://github.com/intenteco/macropus-giganteus` (**Published (Stale LODs)**)
 - **Asset Family:** `fauna_species`
 - **Assigned Execution Batch:** **Wave 2 — IntentEco Fauna & Canopy Taxa Upgrade**
@@ -39,7 +39,7 @@
 - **QUDT Physical Units:** `False` | **Human-Being Grounding (`selfhood.n3` / `agency.n3`):** `False` | **W3C Solid Exit Metadata:** `False`
 - **Google Colab High-RAM Ontology Burst Candidate (`synth colab`):** `True` *(strictly native QualiaDB/Synth runtime, `disallow_third_party_rdf_engines: true`)*
 
-### Recommended External Ontology Bindings (`C:\github\lod-cloud\lod-q42-ontology-index.jsonld`)
+### Recommended External Ontology Bindings (`<workspace>/lod-cloud\lod-q42-ontology-index.jsonld`)
 - **`bioportal-ncbitaxon`** (*NCBI organismal classification*, tier `T1_DirectQ42Ready`, migrate OWL -> SHACL+N3, **Colab High-RAM Burst**)
 - **`bioportal-uberon`** (*Uber anatomy ontology*, tier `T1_DirectQ42Ready`, migrate OWL -> SHACL+N3)
 - **`bioportal-vt`** (*Vertebrate Trait Ontology*, tier `T3_BioPortalApiReady`, migrate OWL -> SHACL+N3)

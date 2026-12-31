@@ -1,34 +1,37 @@
 ---
-"@context":
-  "@vocab": "https://qualiadb.org/schema/q42#"
-  ecopunk: "https://ecopunk.org/ontology/biosphere#"
-  dwc: "http://rs.tdwg.org/dwc/terms/"
-  uberon: "http://purl.obolibrary.org/obo/UBERON_"
-  dct: "http://purl.org/dc/terms/"
-"@id": "https://ecopunk.org/entity/taxa/macropus-giganteus"
-"@type":
-  - "HypermediaAssetManifest"
-  - "SpeciesEmbodiment"
-  - "ecopunk:TaxonEmbodiment"
-schema_version: "yaml-ld-q42/v2"
-name: "macropus-giganteus"
-slug: "macropus-giganteus"
-title: "Macropus giganteus Shaw, 1790 (Eastern Grey Kangaroo)"
-did: "did:q42:taxon:macropus_giganteus"
-domain: "biosphere"
-domestication_status: "wild_indigenous"
-epistemic_zone: "empirical"
-embodiment_mode: "holographic_10d_v2"
+'@context':
+  '@vocab': https://ns.civics.au/schema/q42#
+  ecopunk: https://ns.civics.au/ontology/biosphere#
+  dwc: http://rs.tdwg.org/dwc/terms/
+  uberon: http://purl.obolibrary.org/obo/UBERON_
+  dct: http://purl.org/dc/terms/
+  q42: https://ns.civics.au/schema/q42#
+  eco: https://ns.civics.au/ontology/biosphere#
+  dcterms: http://purl.org/dc/terms/
+'@id': https://ns.civics.au/entity/taxa/macropus-giganteus
+'@type':
+- HypermediaAssetManifest
+- SpeciesEmbodiment
+- ecopunk:TaxonEmbodiment
+schema_version: yaml-ld-q42/v2
+name: macropus-giganteus
+slug: macropus-giganteus
+title: Macropus giganteus Shaw, 1790 (Eastern Grey Kangaroo)
+did: did:q42:taxon:macropus_giganteus
+domain: biosphere
+domestication_status: wild_indigenous
+epistemic_zone: empirical
+embodiment_mode: holographic_10d_v2
 fiction: false
-quality_profile: "production16"
+quality_profile: production16
 export_ai_tools: true
-dct:creator: "Timothy Charles Holborn"
-dct:license: "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+dct:creator: Timothy Charles Holborn
+dct:license: CC-BY-NC-ND-4.0
 biodiversity_identifiers:
-  scientific_name: "Macropus giganteus Shaw, 1790"
-  family: "Macropodidae"
-  order: "Diprotodontia"
-  afd_concept_iri: "https://biodiversity.org.au/afd/taxa/f2f43ef9-89fd-4f89-8b06-0842e86cfe06"
+  scientific_name: Macropus giganteus Shaw, 1790
+  family: Macropodidae
+  order: Diprotodontia
+  afd_concept_iri: https://biodiversity.org.au/afd/taxa/f2f43ef9-89fd-4f89-8b06-0842e86cfe06
   gbif_usage_key: 5219981
   ala_occurrence_count: 253151
 dimensions_si:
@@ -39,46 +42,95 @@ dimensions_si:
   body_temperature_c: 36.2
   basal_metabolic_rate_w: 49.7
 twin_family_manifest:
-  sex_morphs: ["AdultMaleBoomer", "AdultFemaleFlyer"]
+  sex_morphs:
+  - AdultMaleBoomer
+  - AdultFemaleFlyer
   lifecycle_stages:
-    - stage: "SeedOrSpore"
-      age_days: 0.0
-      scale: 0.08
-    - stage: "Juvenile"
-      age_days: 60.0
-      scale: 0.48
-    - stage: "Adult"
-      age_days: 730.0
-      scale: 1.00
-    - stage: "Senescent"
-      age_days: 3285.0
-      scale: 0.96
-    - stage: "Deceased"
-      age_days: 4000.0
-      scale: 0.92
-  procedural_seed_cohorts: [101, 202, 303, 404]
+  - stage: SeedOrSpore
+    age_days: 0.0
+    scale: 0.08
+  - stage: Juvenile
+    age_days: 60.0
+    scale: 0.48
+  - stage: Adult
+    age_days: 730.0
+    scale: 1.0
+  - stage: Senescent
+    age_days: 3285.0
+    scale: 0.96
+  - stage: Deceased
+    age_days: 4000.0
+    scale: 0.92
+  procedural_seed_cohorts:
+  - 101
+  - 202
+  - 303
+  - 404
 representation_profiles:
-  - id: "film"
-    resource: "dist/macropus-giganteus-pbr.10d"
-  - id: "open_world_game"
-    resource: "dist/lods/lod0.10d"
-  - id: "cartoon"
-    resource: "dist/lods/lod1.10d"
+- id: film
+  resource: dist/macropus-giganteus-pbr.10d
+- id: open_world_game
+  resource: dist/lods/lod0.10d
+- id: cartoon
+  resource: dist/lods/lod1.10d
 multiscale_strata:
-  L0_Continuum: "substrate_contact_and_burrow_or_pasture_horizon_m64"
-  L1_RigidArticulated: "skl2_axial_appendicular_dqs_biomechanical_rig"
-  L2_SoftBodyFluid: "respiratory_pelage_and_foraging_soft_tissue_mrp1"
-  L3_MolecularChemical: "keratin_collagen_atp_metabolic_energetics"
-  L4_CellularBiological: "myocyte_sarcomere_and_mechanoreceptor_afferents"
-  L5_EcologicalGeomorphic: "trophic_grazing_seed_dispersal_and_nutrient_cycling"
-  L6_QuantumPhysics: "avian_cryptochrome_radical_pair_and_mitochondrial_electron_transport"
+  L0_Continuum: substrate_contact_and_burrow_or_pasture_horizon_m64
+  L1_RigidArticulated: skl2_axial_appendicular_dqs_biomechanical_rig
+  L2_SoftBodyFluid: respiratory_pelage_and_foraging_soft_tissue_mrp1
+  L3_MolecularChemical: keratin_collagen_atp_metabolic_energetics
+  L4_CellularBiological: myocyte_sarcomere_and_mechanoreceptor_afferents
+  L5_EcologicalGeomorphic: trophic_grazing_seed_dispersal_and_nutrient_cycling
+  L6_QuantumPhysics: avian_cryptochrome_radical_pair_and_mitochondrial_electron_transport
 odrl_policy:
-  policy_id: "PC-PAYDOWN-1.0"
+  policy_id: PC-PAYDOWN-1.0
   attribution_required: true
   free_for_natural_persons: true
   perpetual_fees_prohibited: true
-  author_attribution: "Copyright (c) 2026 Timothy Charles Holborn (CC BY-NC-ND 4.0)"
-maturity_tier: "M0"
+  author_attribution: Copyright (c) 2026 Timothy Charles Holborn (CC BY-NC-ND 4.0)
+maturity_tier: M1
 provenance:
-  was_derived_from: "urn:sha256:639b4001fd36ca1fadcf6f90deb3a75c2eeff66232c3e106e6014187841b55c6"
-  pre_upgrade_sha256: "639b4001fd36ca1fadcf6f90deb3a75c2eeff66232c3e106e6014187841b55c6"
+  was_derived_from: urn:sha256:639b4001fd36ca1fadcf6f90deb3a75c2eeff66232c3e106e6014187841b55c6
+  pre_upgrade_sha256: 639b4001fd36ca1fadcf6f90deb3a75c2eeff66232c3e106e6014187841b55c6
+art_approval: PENDING_HUMAN_REVIEW
+spatial_boundaries:
+  aabb_min_m:
+  - -0.247
+  - 0.0
+  - -1.1213
+  aabb_max_m:
+  - 0.2471
+  - 1.68
+  - 0.3997
+  coordinate_frame: right_handed_y_up_meters
+schema: yaml-ld-q42/v2
+dcterms:title: Macropus giganteus Shaw
+dcterms:creator: Timothy Charles Holborn
+dcterms:license: CC-BY-NC-ND-4.0
+license_policy: PC-PAYDOWN-1.0
+epistemic_class: EMPIRICAL
+domain_guild: macropod
+multi_scale_layers:
+- L0Continuum
+- L1RigidArticulatedPgaXpbd
+- L2SoftBodyFluid
+- L3MolecularChemical
+- L4CellularBiological
+- L5EcologicalGeomorphic
+- L6QuantumPhysics
+human_rights_governance:
+  agreement_basis: Permissive Commons (PC-PAYDOWN-1.0) and UDHR Article 27(2) / ICESCR
+    Article 15(1)(c)
+  moral_rights_protected: true
+  human_agency_custody: natural_person_author_stewardship
+artifacts:
+  hmc: dist/macropus-giganteus.hmc
+  primary_10d: dist/macropus-giganteus-pbr.10d
+  impostor: dist/macropus-giganteus.impo
+  actuation_vibe: source/actuation.vibe
+  actuation_vbc: dist/actuation.vbc
+  custodianship_n3: source/custodianship.n3
+  derivatives:
+    film: dist/derivatives/macropus-giganteus-film-h5.10d
+    game: dist/derivatives/macropus-giganteus-game-h4-slim.10d
+    cartoon: dist/derivatives/macropus-giganteus-cartoon.10d
+human_review_status: PENDING_HUMAN_REVIEW

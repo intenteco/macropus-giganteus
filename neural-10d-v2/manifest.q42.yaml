@@ -1,4 +1,6 @@
 schema: yaml-ld-q42/v2
+"@context":
+  "@vocab": "https://ns.civics.au/qualiadb/core#"
 id: "qualia://eco-intent/macropus-giganteus/neural-3d-v2"
 archetype_10d: "output-archetype.10d"
 provenance_n3: "output-provenance.n3"

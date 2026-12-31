@@ -1,17 +1,13 @@
-@prefix qualia: <https://qualiadb.org/ontology/> .
-@prefix ecopunk: <https://ecopunk.org/ontology/biosphere#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dct: <http://purl.org/dc/terms/> .
+@prefix q42: <https://ns.civics.au/schema/q42#> .
+@prefix taxon: <https://ns.civics.au/entity/taxa/> .
 
-<https://ecopunk.org/entity/taxa/macropus-giganteus>
-    a ecopunk:TaxonEmbodiment ;
-    dct:title "Macropus giganteus Shaw, 1790 (Eastern Grey Kangaroo)" ;
-    dct:creator "Timothy Charles Holborn" ;
-    dct:license <https://creativecommons.org/licenses/by-nc-nd/4.0/> ;
-    ecopunk:domesticationStatus "wild_indigenous" ;
-    qualia:stratumL0 "substrate_contact_and_burrow_or_pasture_horizon_m64" ;
-    qualia:stratumL1 "skl2_axial_appendicular_dqs_biomechanical_rig" ;
-    qualia:stratumL2 "respiratory_pelage_and_foraging_soft_tissue_mrp1" ;
-    qualia:stratumL3 "keratin_collagen_atp_metabolic_energetics" ;
-    qualia:stratumL4 "myocyte_sarcomere_and_mechanoreceptor_afferents" ;
-    qualia:stratumL5 "trophic_grazing_seed_dispersal_and_nutrient_cycling" ;
-    qualia:stratumL6QuantumPhysics "avian_cryptochrome_radical_pair_and_mitochondrial_electron_transport" .
+taxon:macropus-giganteus-package
+    a dcat:Dataset, q42:PackageIndex ;
+    dct:title "Macropus giganteus Shaw Package Index"@en ;
+    dct:subject taxon:macropus-giganteus ;
+    q42:bundlePath "dist/macropus-giganteus.hmc" ;
+    q42:primaryContainer "dist/macropus-giganteus-pbr.10d" ;
+    q42:impostorAtlas "dist/macropus-giganteus.impo" ;
+    q42:humanReviewStatus "PENDING_HUMAN_REVIEW" .

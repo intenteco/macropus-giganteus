@@ -1,7 +1,7 @@
 {
   "slug": "macropus-giganteus",
   "root_kind": "eco-intent",
-  "local_path": "C:\\github\\eco-intent\\macropus-giganteus",
+  "local_path": "<workspace>\eco-intent\\macropus-giganteus",
   "target_github_repo": "https://github.com/intenteco/macropus-giganteus",
   "family_id": "fauna_species",
   "batch_wave": "Wave 2 — IntentEco Fauna & Canopy Taxa Upgrade",

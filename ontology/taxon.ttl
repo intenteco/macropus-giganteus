@@ -36,7 +36,7 @@
 # ============================================================================
 
 qualia:macropus_giganteus a dwc:Taxon , rdfs:Class , dcat:Dataset ;
-    owl:sameAs q42taxon:macropus_giganteus ;
+    qualia:hasQualifiedIdentifier q42taxon:macropus_giganteus ;
     dct:identifier <urn:qualia:taxon:macropus_giganteus> ,
                    <did:q42:taxon:macropus_giganteus> ;
     rdfs:label "Eastern Grey Kangaroo"@en ;
@@ -101,7 +101,7 @@ qualia:macropus_giganteus a dwc:Taxon , rdfs:Class , dcat:Dataset ;
 
 q42taxon:macropus_giganteus a dwc:Taxon ;
     dct:identifier <did:q42:taxon:macropus_giganteus> ;
-    owl:sameAs qualia:macropus_giganteus ;
+    qualia:hasQualifiedIdentifier qualia:macropus_giganteus ;
     rdfs:label "Macropus giganteus Q42 DID Taxon Locator"@en .
 
 # Authoritative Bibliographic & Biodiversity Sources
