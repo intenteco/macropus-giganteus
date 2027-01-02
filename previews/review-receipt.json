@@ -61,13 +61,13 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 1541568,
-    "path": "\\\\?\\C:\\github\\eco-intent\\macropus-giganteus\\dist\\macropus-giganteus-pbr.10d",
+    "path": "macropus-giganteus/dist/macropus-giganteus-pbr.10d",
     "sha256": "17bb16008c6a81cd006c35a968251662ca05a93bc3f87b0316d9a973d6513c3d"
   },
   "textures": {
     "asset_key": "outputs/macropus-giganteus-pbr.10d",
     "auto_discovered": false,
-    "hmc_path": "C:\\github\\eco-intent\\macropus-giganteus\\dist\\macropus-giganteus.hmc",
+    "hmc_path": "macropus-giganteus/dist/macropus-giganteus.hmc",
     "hmc_sha256": "6dfa2b0170f73f9865be8cf3bd57ee91a83472abf75eb2fb42c01f0927ec6405",
     "requested": 2,
     "resident": 2
